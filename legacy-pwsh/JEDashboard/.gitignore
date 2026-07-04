@@ -1,0 +1,33 @@
+# Build artefacts
+*.zip
+*.tar.gz
+*.nupkg
+*.nupkg.metadata
+*.nuspec
+publish/
+out/
+bin/
+obj/
+
+# Pester / test artefacts
+TestResults/
+coverage/
+
+# Local config
+*.local.json
+.env
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# PowerShell
+*.ps1xml
+*.pssc
+*.psc1
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

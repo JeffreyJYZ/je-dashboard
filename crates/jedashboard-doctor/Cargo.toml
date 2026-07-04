@@ -1,0 +1,17 @@
+[package]
+name = "jedashboard-doctor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+jedashboard-config.workspace = true
+jedashboard-core.workspace = true
+jedashboard-render.workspace = true
+jedashboard-cache.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+which.workspace = true

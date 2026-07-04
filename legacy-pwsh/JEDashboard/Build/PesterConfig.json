@@ -1,0 +1,16 @@
+{
+    "$schema": "https://raw.githubusercontent.com/pester/Pester/main/src/Pester.Schemas/v5/PesterConfiguration.schema.json",
+    "run": {
+        "Path": "./Tests",
+        "ExcludePath": [],
+        "PassThru": true,
+        "Throw": false,
+        "Output": "Detailed"
+    },
+    "filter": {
+        "Tag": []
+    },
+    "output": {
+        "Verbosity": "Detailed"
+    }
+}

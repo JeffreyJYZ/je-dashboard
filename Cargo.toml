@@ -1,0 +1,79 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/jedashboard-core",
+    "crates/jedashboard-cli",
+    "crates/jedashboard-detect",
+    "crates/jedashboard-render",
+    "crates/jedashboard-config",
+    "crates/jedashboard-cache",
+    "crates/jedashboard-plugin",
+    "crates/jedashboard-doctor",
+]
+
+[workspace.package]
+version = "2.0.0-alpha.1"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/jeffreyjyz/je-dashboard"
+rust-version = "1.80.0"
+
+[workspace.dependencies]
+# async
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+
+# cli
+clap = { version = "4", features = ["derive", "env"] }
+
+# serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# error handling
+thiserror = "2"
+anyhow = "1"
+eyre = "0.6"
+
+# logging / tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# tui
+ratatui = "0.29"
+crossterm = "0.28"
+
+# platform abstractions
+directories = "6"
+which = "7"
+
+# shell detection
+sysinfo = "0.33"
+
+# internal
+jedashboard-core = { path = "crates/jedashboard-core" }
+jedashboard-cli = { path = "crates/jedashboard-cli" }
+jedashboard-detect = { path = "crates/jedashboard-detect" }
+jedashboard-render = { path = "crates/jedashboard-render" }
+jedashboard-config = { path = "crates/jedashboard-config" }
+jedashboard-cache = { path = "crates/jedashboard-cache" }
+jedashboard-plugin = { path = "crates/jedashboard-plugin" }
+jedashboard-doctor = { path = "crates/jedashboard-doctor" }
+
+[workspace.lints.clippy]
+all = "deny"
+pedantic = "deny"
+nursery = "deny"
+cargo = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+missing_docs = "allow"
+module_name_repetitions = "allow"
+too_many_lines = "allow"
+
+[workspace.metadata.scripts]
+check = "cargo check --workspace --all-targets"
+lint = "cargo clippy --workspace --all-targets -- -D warnings"
+test = "cargo test --workspace"
+fmt = "cargo fmt --all -- --check"

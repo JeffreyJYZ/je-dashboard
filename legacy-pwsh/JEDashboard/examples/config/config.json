@@ -1,0 +1,46 @@
+{
+    "Theme": "Ocean",
+    "Mode": "Full",
+    "Width": 0,
+    "ShowHeader": true,
+    "ShowFooter": true,
+    "ShowIcons": true,
+    "UseNerdFont": true,
+    "NoColor": false,
+    "CacheTtl": 300,
+    "OutputFormat": "Box",
+    "Sections": {
+        "System":     true,
+        "Identity":   true,
+        "Git":        true,
+        "Languages":  true,
+        "Frameworks": true,
+        "Databases":  true,
+        "Cloud":      true,
+        "Editors":    true,
+        "Project":    true
+    },
+    "SectionsOrder": [
+        "Identity",
+        "System",
+        "Git",
+        "Project",
+        "Languages",
+        "Frameworks",
+        "Databases",
+        "Cloud",
+        "Editors"
+    ],
+    "Layout": {
+        "MinWidthFull":    100,
+        "MinWidthCompact": 60,
+        "ColumnsWide":     3,
+        "ColumnsNarrow":   1
+    },
+    "Plugins": [],
+    "PluginPaths": [],
+    "UpdateCheck": {
+        "Enabled": true,
+        "Url":     "https://api.github.com/repos/jeffreyjyz/je-dashboard/releases/latest"
+    }
+}

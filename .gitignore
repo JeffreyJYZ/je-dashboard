@@ -1,0 +1,19 @@
+# v2-rust build artifacts
+target/
+debug/
+**/*.rs.bk
+*.pdb
+
+# ide
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# env
+.env
+.env.local
+
+# os
+.DS_Store
+Thumbs.db

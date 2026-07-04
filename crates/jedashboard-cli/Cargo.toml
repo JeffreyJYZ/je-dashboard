@@ -1,0 +1,26 @@
+[package]
+name = "jedashboard-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+default-run = "jd"
+
+[[bin]]
+name = "jd"
+path = "src/bin/jd.rs"
+
+[dependencies]
+jedashboard-core.workspace = true
+jedashboard-doctor.workspace = true
+jedashboard-config.workspace = true
+jedashboard-cache.workspace = true
+jedashboard-render.workspace = true
+clap = { version = "4", features = ["derive"] }
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+serde.workspace = true
