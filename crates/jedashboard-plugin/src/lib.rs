@@ -43,6 +43,12 @@ pub struct PluginContext {
     pub data: HashMap<String, serde_json::Value>,
 }
 
+impl Default for PluginContext {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl PluginContext {
     pub fn new() -> Self {
         Self {

@@ -3,7 +3,6 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::Mutex;
-use std::time::Duration;
 
 /// Check whether a command exists on PATH. Results are cached.
 static COMMAND_CACHE: std::sync::LazyLock<Mutex<HashMap<String, bool>>> =

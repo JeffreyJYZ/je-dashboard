@@ -16,7 +16,7 @@ pub use languages::LanguagesDetector;
 pub use system::SystemDetector;
 pub use vercel::VercelDetector;
 
-use crate::{Detector, Scheduler, SchedulerConfig};
+use crate::{Scheduler, SchedulerConfig};
 
 /// Create the default scheduler with all built-in detectors registered.
 pub fn create_default_scheduler(config: SchedulerConfig) -> Scheduler {

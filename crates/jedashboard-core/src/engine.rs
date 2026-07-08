@@ -1,8 +1,6 @@
 use jedashboard_cache::cache::Cache;
 use jedashboard_config::Config;
-use jedashboard_detect::{
-    detectors::create_default_scheduler, DetectionResult, Scheduler, SchedulerConfig,
-};
+use jedashboard_detect::{detectors::create_default_scheduler, DetectionResult, SchedulerConfig};
 use jedashboard_plugin::PluginRegistry;
 use jedashboard_render::{ansi::colorize, icon_glyph, load_theme, visible_length};
 use serde::Serialize;
@@ -70,7 +68,7 @@ impl DashboardEngine {
         );
 
         let format_start = Instant::now();
-        let theme = load_theme(&self.config.theme);
+        let _theme = load_theme(&self.config.theme);
         let styled_output = self.render_boxed(&detection_results, 100);
         timings.insert(
             "format_ms".into(),
@@ -109,7 +107,7 @@ impl DashboardEngine {
     }
 
     fn format_results(&self, results: &[DetectionResult]) -> Vec<SectionOutput> {
-        let theme = load_theme(&self.config.theme);
+        let _theme = load_theme(&self.config.theme);
         let mut sections = Vec::new();
         let enabled: std::collections::HashSet<&str> = self
             .config
@@ -160,7 +158,7 @@ impl DashboardEngine {
         let h = '─';
         let remaining_h = inner.saturating_sub(title.len());
         let ansi_reset = "\x1b[0m";
-        out.push_str(&format!("{ansi_reset}"));
+        out.push_str(ansi_reset);
         out.push_str(&colorize("╭", border));
         out.push_str(&colorize(title, accent));
         out.push_str(&colorize(&h.to_string().repeat(remaining_h), border));

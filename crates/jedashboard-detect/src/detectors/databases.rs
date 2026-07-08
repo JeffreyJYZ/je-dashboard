@@ -46,7 +46,7 @@ impl Detector for DatabasesDetector {
                     key: (*key).into(),
                     value: json!(&version),
                     display: if version == "installed" {
-                        format!("{cmd}")
+                        cmd.to_string()
                     } else {
                         format!("{cmd} {version}")
                     },

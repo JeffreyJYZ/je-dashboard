@@ -4,21 +4,18 @@ use std::collections::HashMap;
 /// Deep merge `overlay` into `base` recursively.
 /// Overlay values replace base values. Nested objects are merged.
 pub fn deep_merge(base: &mut Value, overlay: &Value) {
-    match (base, overlay) {
-        (Value::Object(base_map), Value::Object(overlay_map)) => {
-            for (key, overlay_val) in overlay_map {
-                match base_map.get_mut(key) {
-                    Some(Value::Object(_)) if overlay_val.is_object() => {
-                        deep_merge(base_map.get_mut(key).unwrap(), overlay_val);
-                    }
-                    Some(v) => *v = overlay_val.clone(),
-                    None => {
-                        base_map.insert(key.clone(), overlay_val.clone());
-                    }
+    if let (Value::Object(base_map), Value::Object(overlay_map)) = (base, overlay) {
+        for (key, overlay_val) in overlay_map {
+            match base_map.get_mut(key) {
+                Some(Value::Object(_)) if overlay_val.is_object() => {
+                    deep_merge(base_map.get_mut(key).unwrap(), overlay_val);
+                }
+                Some(v) => *v = overlay_val.clone(),
+                None => {
+                    base_map.insert(key.clone(), overlay_val.clone());
                 }
             }
         }
-        _ => {}
     }
 }
 

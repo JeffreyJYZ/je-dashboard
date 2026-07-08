@@ -4,7 +4,6 @@ use jedashboard_cache::cache::Cache;
 use jedashboard_config::Config;
 use jedashboard_core::DashboardEngine;
 use jedashboard_doctor;
-use jedashboard_render;
 use tracing_subscriber::EnvFilter;
 
 pub async fn run() -> anyhow::Result<()> {
@@ -23,8 +22,8 @@ pub async fn run() -> anyhow::Result<()> {
         .as_ref()
         .unwrap_or(&cli::Commands::Dashboard { compact: false })
     {
-        cli::Commands::Dashboard { compact } => {
-            let mode = config.mode.clone();
+        cli::Commands::Dashboard { compact: _ } => {
+            let _mode = config.mode.clone();
             let mut engine =
                 DashboardEngine::new(config.clone()).map_err(|e| anyhow::anyhow!("{e}"))?;
             let output = engine.run(cli.refresh).await;

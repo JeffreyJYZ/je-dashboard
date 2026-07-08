@@ -25,14 +25,14 @@ impl Detector for FrameworksDetector {
 
     async fn detect(&self, _cache: &mut DetectionCache) -> DetectionResult {
         let cwd = std::env::current_dir().unwrap_or_default();
-        let mut detections = Vec::new();
-
-        detections.push(detect_project_type(&cwd));
-        detections.push(detect_package_json_frameworks("node", &cwd));
-        detections.push(detect_cargo_project(&cwd));
-        detections.push(detect_go_project(&cwd));
-        detections.push(detect_python_project(&cwd));
-        detections.push(detect_dotnet_project(&cwd));
+        let detections = vec![
+            detect_project_type(&cwd),
+            detect_package_json_frameworks("node", &cwd),
+            detect_cargo_project(&cwd),
+            detect_go_project(&cwd),
+            detect_python_project(&cwd),
+            detect_dotnet_project(&cwd),
+        ];
 
         DetectionResult {
             detector_id: self.meta().id,
@@ -82,7 +82,7 @@ fn find_csproj(dir: &Path) -> Option<std::path::PathBuf> {
     if let Ok(entries) = std::fs::read_dir(dir) {
         for entry in entries.flatten() {
             let p = entry.path();
-            if p.extension().map_or(false, |e| e == "csproj") {
+            if p.extension().is_some_and(|e| e == "csproj") {
                 return Some(p);
             }
         }
@@ -90,7 +90,7 @@ fn find_csproj(dir: &Path) -> Option<std::path::PathBuf> {
     None
 }
 
-fn detect_package_json_frameworks(label: &str, dir: &Path) -> Detection {
+fn detect_package_json_frameworks(_label: &str, dir: &Path) -> Detection {
     let pkg = read_package_json(dir);
     let pkg = match pkg {
         Some(p) => p,

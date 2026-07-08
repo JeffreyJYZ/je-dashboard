@@ -23,74 +23,34 @@ impl Detector for AiDetector {
     }
 
     async fn detect(&self, _cache: &mut DetectionCache) -> DetectionResult {
-        let mut detections = Vec::new();
-
-        detections.push(check_ai_service(
-            "openai",
-            "OpenAI",
-            "OPENAI_API_KEY",
-            &["openai"],
-        ));
-        detections.push(check_ai_service(
-            "anthropic",
-            "Anthropic",
-            "ANTHROPIC_API_KEY",
-            &["anthropic"],
-        ));
-        detections.push(check_ai_service(
-            "google_ai",
-            "Google AI",
-            "GOOGLE_API_KEY",
-            &["google-ai-studio"],
-        ));
-        detections.push(check_ai_service(
-            "cohere",
-            "Cohere",
-            "COHERE_API_KEY",
-            &["cohere"],
-        ));
-        detections.push(check_ai_service(
-            "huggingface",
-            "HuggingFace",
-            "HF_TOKEN",
-            &["huggingface-cli"],
-        ));
-        detections.push(check_ai_service(
-            "ollama",
-            "Ollama",
-            "OLLAMA_HOST",
-            &["ollama"],
-        ));
-        detections.push(check_ai_service(
-            "mistral",
-            "Mistral",
-            "MISTRAL_API_KEY",
-            &["mistral"],
-        ));
-        detections.push(check_ai_service(
-            "github_models",
-            "GitHub Models",
-            "GITHUB_TOKEN",
-            &[],
-        ));
-        detections.push(check_ai_service(
-            "opencode",
-            "OpenCode AI",
-            "OPENCODE_API_KEY",
-            &["opencode"],
-        ));
-        detections.push(check_ai_service(
-            "codex",
-            "Codex",
-            "CODEX_API_KEY",
-            &["codex"],
-        ));
-        detections.push(check_ai_service(
-            "openrouter",
-            "OpenRouter",
-            "OPENROUTER_API_KEY",
-            &[],
-        ));
+        let detections = vec![
+            check_ai_service("openai", "OpenAI", "OPENAI_API_KEY", &["openai"]),
+            check_ai_service(
+                "anthropic",
+                "Anthropic",
+                "ANTHROPIC_API_KEY",
+                &["anthropic"],
+            ),
+            check_ai_service(
+                "google_ai",
+                "Google AI",
+                "GOOGLE_API_KEY",
+                &["google-ai-studio"],
+            ),
+            check_ai_service("cohere", "Cohere", "COHERE_API_KEY", &["cohere"]),
+            check_ai_service(
+                "huggingface",
+                "HuggingFace",
+                "HF_TOKEN",
+                &["huggingface-cli"],
+            ),
+            check_ai_service("ollama", "Ollama", "OLLAMA_HOST", &["ollama"]),
+            check_ai_service("mistral", "Mistral", "MISTRAL_API_KEY", &["mistral"]),
+            check_ai_service("github_models", "GitHub Models", "GITHUB_TOKEN", &[]),
+            check_ai_service("opencode", "OpenCode AI", "OPENCODE_API_KEY", &["opencode"]),
+            check_ai_service("codex", "Codex", "CODEX_API_KEY", &["codex"]),
+            check_ai_service("openrouter", "OpenRouter", "OPENROUTER_API_KEY", &[]),
+        ];
 
         DetectionResult {
             detector_id: self.meta().id,

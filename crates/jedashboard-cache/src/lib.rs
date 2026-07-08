@@ -4,7 +4,7 @@ pub mod cache {
     use std::fs;
     use std::io;
     use std::path::{Path, PathBuf};
-    use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+    use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
     /// TTL-based cache with in-memory + JSON disk persistence.
     pub struct Cache {

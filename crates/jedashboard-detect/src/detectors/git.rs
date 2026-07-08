@@ -140,7 +140,7 @@ fn detect_remote() -> Detection {
     }
 }
 
-fn detect_repo_size(root: &std::path::Path) -> Detection {
+fn detect_repo_size(_root: &std::path::Path) -> Detection {
     let output = run_command(&["git", "count-objects", "-vH"]).unwrap_or_default();
     let size_str = output
         .lines()

@@ -62,10 +62,10 @@ jedashboard-plugin = { path = "crates/jedashboard-plugin" }
 jedashboard-doctor = { path = "crates/jedashboard-doctor" }
 
 [workspace.lints.clippy]
-all = "deny"
-pedantic = "deny"
-nursery = "deny"
-cargo = "deny"
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+cargo = { level = "deny", priority = -1 }
 unwrap_used = "deny"
 expect_used = "deny"
 missing_docs = "allow"

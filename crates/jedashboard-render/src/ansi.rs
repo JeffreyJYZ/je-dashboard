@@ -1,5 +1,5 @@
 use crate::themes::ThemeMap;
-use crate::{hex_to_color, visible_length};
+use crate::visible_length;
 
 const BOX_CORNERS: [char; 4] = ['╭', '╮', '╰', '╯'];
 const BOX_H: char = '─';
@@ -32,11 +32,11 @@ pub fn render_styled(
     width: u16,
     nerd_font: bool,
 ) -> String {
-    let fg = theme_color(theme, "value");
-    let accent = theme_color(theme, "accent");
+    let _fg = theme_color(theme, "value");
+    let _accent = theme_color(theme, "accent");
     let border = theme_color(theme, "border");
     let title_color = theme_color(theme, "section_title");
-    let label = theme_color(theme, "label");
+    let _label = theme_color(theme, "label");
     let dimmed = theme_color(theme, "dimmed");
 
     let inner = width.saturating_sub(4).max(40) as usize;

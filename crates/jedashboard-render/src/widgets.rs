@@ -1,6 +1,6 @@
 use crate::themes::ThemeMap;
 use ratatui::{
-    layout::{Constraint, Layout as TuiLayout, Rect},
+    layout::{Constraint, Layout as TuiLayout},
     style::{Style, Stylize},
     text::{Line, Span},
     widgets::{Block, Borders, Paragraph, Wrap},

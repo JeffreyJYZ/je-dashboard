@@ -5,7 +5,6 @@ pub use defaults::Defaults;
 pub use merge::deep_merge;
 
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
 use std::collections::HashMap;
 use std::path::PathBuf;
 
