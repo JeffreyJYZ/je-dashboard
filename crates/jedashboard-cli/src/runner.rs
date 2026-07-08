@@ -18,11 +18,15 @@ pub async fn run() -> anyhow::Result<()> {
     let base_config = Config::load().unwrap_or_else(|_| Config::default());
     let config = apply_overrides(base_config, &cli);
 
-    match cli.command.as_ref().unwrap_or(&cli::Commands::Dashboard { compact: false }) {
+    match cli
+        .command
+        .as_ref()
+        .unwrap_or(&cli::Commands::Dashboard { compact: false })
+    {
         cli::Commands::Dashboard { compact } => {
             let mode = config.mode.clone();
-            let mut engine = DashboardEngine::new(config.clone())
-                .map_err(|e| anyhow::anyhow!("{e}"))?;
+            let mut engine =
+                DashboardEngine::new(config.clone()).map_err(|e| anyhow::anyhow!("{e}"))?;
             let output = engine.run(cli.refresh).await;
 
             if cli.json {
@@ -91,7 +95,11 @@ pub async fn run() -> anyhow::Result<()> {
         cli::Commands::Version => {
             println!("JEDashboard v{}", env!("CARGO_PKG_VERSION"));
             println!("  Rust: {}", rustc_version());
-            println!("  Platform: {} {}", std::env::consts::OS, std::env::consts::ARCH);
+            println!(
+                "  Platform: {} {}",
+                std::env::consts::OS,
+                std::env::consts::ARCH
+            );
         }
 
         cli::Commands::Help => {

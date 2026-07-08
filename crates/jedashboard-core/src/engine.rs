@@ -1,11 +1,10 @@
 use jedashboard_cache::cache::Cache;
 use jedashboard_config::Config;
-use jedashboard_detect::{detectors::create_default_scheduler, DetectionResult, Scheduler, SchedulerConfig};
-use jedashboard_plugin::PluginRegistry;
-use jedashboard_render::{
-    ansi::colorize,
-    load_theme, icon_glyph, visible_length,
+use jedashboard_detect::{
+    detectors::create_default_scheduler, DetectionResult, Scheduler, SchedulerConfig,
 };
+use jedashboard_plugin::PluginRegistry;
+use jedashboard_render::{ansi::colorize, icon_glyph, load_theme, visible_length};
 use serde::Serialize;
 use std::collections::HashMap;
 use std::time::Instant;
@@ -65,12 +64,18 @@ impl DashboardEngine {
         let scheduler_cfg = SchedulerConfig::default();
         let scheduler = create_default_scheduler(scheduler_cfg);
         let detection_results = scheduler.run_all().await;
-        timings.insert("detection_ms".into(), detect_start.elapsed().as_secs_f64() * 1000.0);
+        timings.insert(
+            "detection_ms".into(),
+            detect_start.elapsed().as_secs_f64() * 1000.0,
+        );
 
         let format_start = Instant::now();
         let theme = load_theme(&self.config.theme);
         let styled_output = self.render_boxed(&detection_results, 100);
-        timings.insert("format_ms".into(), format_start.elapsed().as_secs_f64() * 1000.0);
+        timings.insert(
+            "format_ms".into(),
+            format_start.elapsed().as_secs_f64() * 1000.0,
+        );
 
         // Build structured sections for JSON/plain output
         let mut sections = self.format_results(&detection_results);
@@ -78,7 +83,9 @@ impl DashboardEngine {
         let plugin_results = self.plugins.execute_all();
         for pr in plugin_results {
             if pr.error.is_none() {
-                let lines: Vec<String> = pr.detections.iter()
+                let lines: Vec<String> = pr
+                    .detections
+                    .iter()
                     .map(|d| format!("  {}: {}", d.key, d.display))
                     .collect();
                 if !lines.is_empty() {
@@ -104,7 +111,9 @@ impl DashboardEngine {
     fn format_results(&self, results: &[DetectionResult]) -> Vec<SectionOutput> {
         let theme = load_theme(&self.config.theme);
         let mut sections = Vec::new();
-        let enabled: std::collections::HashSet<&str> = self.config.sections
+        let enabled: std::collections::HashSet<&str> = self
+            .config
+            .sections
             .iter()
             .filter(|(_, &v)| v)
             .map(|(k, _)| k.as_str())
@@ -157,8 +166,13 @@ impl DashboardEngine {
         out.push_str(&colorize(&h.to_string().repeat(remaining_h), border));
         out.push_str(&colorize("╮\n", border));
 
-        let enabled: std::collections::HashSet<&str> = self.config.sections
-            .iter().filter(|(_, &v)| v).map(|(k, _)| k.as_str()).collect();
+        let enabled: std::collections::HashSet<&str> = self
+            .config
+            .sections
+            .iter()
+            .filter(|(_, &v)| v)
+            .map(|(k, _)| k.as_str())
+            .collect();
 
         for result in results {
             if result.detections.is_empty() || !enabled.contains(result.section_name.as_str()) {
@@ -166,7 +180,9 @@ impl DashboardEngine {
             }
 
             // section header
-            let icon_name = result.detections.first()
+            let icon_name = result
+                .detections
+                .first()
                 .and_then(|d| d.icon.as_deref())
                 .unwrap_or(&result.section_name);
             let icon = icon_glyph(icon_name, self.config.nerd_font);
@@ -182,8 +198,13 @@ impl DashboardEngine {
 
             // section lines
             for d in &result.detections {
-                if d.display.is_empty() { continue; }
-                let icon = icon_glyph(d.icon.as_deref().unwrap_or(&result.section_name), self.config.nerd_font);
+                if d.display.is_empty() {
+                    continue;
+                }
+                let icon = icon_glyph(
+                    d.icon.as_deref().unwrap_or(&result.section_name),
+                    self.config.nerd_font,
+                );
                 let line = format!("  {icon} {}: {}", d.key, d.display);
                 let vis = visible_length(&line);
                 let padding = (inner + 2).saturating_sub(vis + 1);

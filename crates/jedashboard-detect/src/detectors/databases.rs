@@ -5,7 +5,9 @@ use serde_json::json;
 pub struct DatabasesDetector;
 
 impl Default for DatabasesDetector {
-    fn default() -> Self { Self }
+    fn default() -> Self {
+        Self
+    }
 }
 
 #[async_trait::async_trait]
@@ -38,8 +40,8 @@ impl Detector for DatabasesDetector {
         // cloud
         for (key, cmd, args, pattern) in CLOUD_TOOLS {
             if command_exists(cmd) {
-                let version = get_tool_version(cmd, args, pattern)
-                    .unwrap_or_else(|| "installed".into());
+                let version =
+                    get_tool_version(cmd, args, pattern).unwrap_or_else(|| "installed".into());
                 detections.push(Detection {
                     key: (*key).into(),
                     value: json!(&version),
@@ -56,8 +58,8 @@ impl Detector for DatabasesDetector {
         // editors
         for (key, cmd, args, pattern) in EDITOR_TOOLS {
             if command_exists(cmd) {
-                let version = get_tool_version(cmd, args, pattern)
-                    .unwrap_or_else(|| "installed".into());
+                let version =
+                    get_tool_version(cmd, args, pattern).unwrap_or_else(|| "installed".into());
                 detections.push(Detection {
                     key: (*key).into(),
                     value: json!(&version),
@@ -85,7 +87,12 @@ const DB_TOOLS: &[(&str, &str, &[&str], &str)] = &[
     ("sqlite3", "sqlite3", &["--version"], r"(\S+)"),
     ("mongod", "mongod", &["--version"], r"v(\S+)"),
     ("mongosh", "mongosh", &["--version"], r"(\S+)"),
-    ("redis-cli", "redis-cli", &["--version"], r"redis-cli\s+(\S+)"),
+    (
+        "redis-cli",
+        "redis-cli",
+        &["--version"],
+        r"redis-cli\s+(\S+)",
+    ),
 ];
 
 const CLOUD_TOOLS: &[(&str, &str, &[&str], &str)] = &[
@@ -97,9 +104,19 @@ const CLOUD_TOOLS: &[(&str, &str, &[&str], &str)] = &[
     ("gcloud", "gcloud", &["version"], r"Google Cloud SDK (\S+)"),
     ("docker", "docker", &["--version"], r"Docker version (\S+)"),
     ("podman", "podman", &["--version"], r"podman version (\S+)"),
-    ("kubectl", "kubectl", &["version", "--client"], r"ClientVersion.*?GitVersion.*?v(\S+)"),
+    (
+        "kubectl",
+        "kubectl",
+        &["version", "--client"],
+        r"ClientVersion.*?GitVersion.*?v(\S+)",
+    ),
     ("helm", "helm", &["version", "--short"], r"v(\S+)"),
-    ("terraform", "terraform", &["--version"], r"Terraform v(\S+)"),
+    (
+        "terraform",
+        "terraform",
+        &["--version"],
+        r"Terraform v(\S+)",
+    ),
     ("pulumi", "pulumi", &["version"], r"v(\S+)"),
 ];
 

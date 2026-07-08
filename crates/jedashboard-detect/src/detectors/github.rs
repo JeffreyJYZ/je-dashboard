@@ -5,7 +5,9 @@ use serde_json::json;
 pub struct GitHubDetector;
 
 impl Default for GitHubDetector {
-    fn default() -> Self { Self }
+    fn default() -> Self {
+        Self
+    }
 }
 
 #[async_trait::async_trait]
@@ -53,23 +55,25 @@ fn detect_user() -> Detection {
     Detection {
         key: "user".into(),
         value: json!(&user),
-        display: if user.is_empty() { "not logged in".into() } else { user },
+        display: if user.is_empty() {
+            "not logged in".into()
+        } else {
+            user
+        },
         icon: None,
     }
 }
 
 fn detect_repo_counts() -> Detection {
-    let public = run_command(&[
-        "gh", "api", "user", "--jq", ".public_repos",
-    ])
-    .ok().and_then(|s| s.parse::<u32>().ok())
-    .unwrap_or(0);
+    let public = run_command(&["gh", "api", "user", "--jq", ".public_repos"])
+        .ok()
+        .and_then(|s| s.parse::<u32>().ok())
+        .unwrap_or(0);
 
-    let private = run_command(&[
-        "gh", "api", "user", "--jq", ".total_private_repos",
-    ])
-    .ok().and_then(|s| s.parse::<u32>().ok())
-    .unwrap_or(0);
+    let private = run_command(&["gh", "api", "user", "--jq", ".total_private_repos"])
+        .ok()
+        .and_then(|s| s.parse::<u32>().ok())
+        .unwrap_or(0);
 
     Detection {
         key: "repo_counts".into(),

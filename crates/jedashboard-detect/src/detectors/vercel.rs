@@ -5,7 +5,9 @@ use serde_json::json;
 pub struct VercelDetector;
 
 impl Default for VercelDetector {
-    fn default() -> Self { Self }
+    fn default() -> Self {
+        Self
+    }
 }
 
 #[async_trait::async_trait]

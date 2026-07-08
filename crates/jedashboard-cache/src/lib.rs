@@ -84,10 +84,8 @@ pub mod cache {
                 .unwrap_or_default()
                 .as_secs()
                 + ttl.as_secs();
-            self.memory.insert(
-                key.to_string(),
-                CacheEntry { value, expires_at },
-            );
+            self.memory
+                .insert(key.to_string(), CacheEntry { value, expires_at });
             self.persist()
         }
 
@@ -181,12 +179,14 @@ pub mod cache {
         std::env::var("LOCALAPPDATA")
             .or_else(|_| std::env::var("XDG_CACHE_HOME"))
             .unwrap_or_else(|_| {
-                std::env::var("HOME").map(|h| {
-                    let mut p = PathBuf::from(h);
-                    p.push(".local");
-                    p.push("share");
-                    p.to_string_lossy().to_string()
-                }).unwrap_or_else(|_| ".".to_string())
+                std::env::var("HOME")
+                    .map(|h| {
+                        let mut p = PathBuf::from(h);
+                        p.push(".local");
+                        p.push("share");
+                        p.to_string_lossy().to_string()
+                    })
+                    .unwrap_or_else(|_| ".".to_string())
             })
             .into()
     }
@@ -210,7 +210,9 @@ pub mod cache {
             let dir = TempDir::new().unwrap();
             let path = dir.path().join("expiry.json");
             let mut cache = Cache::new(path, 60).unwrap();
-            cache.set_with_ttl("key", serde_json::json!(42), Duration::from_secs(0)).unwrap();
+            cache
+                .set_with_ttl("key", serde_json::json!(42), Duration::from_secs(0))
+                .unwrap();
             assert!(cache.get("key").is_none());
         }
 
@@ -219,23 +221,27 @@ pub mod cache {
             let dir = TempDir::new().unwrap();
             let path = dir.path().join("compute.json");
             let mut cache = Cache::new(path, 60).unwrap();
-            let val = cache.get_or_compute("a", || serde_json::json!("computed")).unwrap();
+            let val = cache
+                .get_or_compute("a", || serde_json::json!("computed"))
+                .unwrap();
             assert_eq!(val, serde_json::json!("computed"));
-            let val2 = cache.get_or_compute("a", || serde_json::json!("should_not_run")).unwrap();
+            let val2 = cache
+                .get_or_compute("a", || serde_json::json!("should_not_run"))
+                .unwrap();
             assert_eq!(val2, serde_json::json!("computed"));
         }
 
-    #[test]
-    fn cache_clear() {
-        let dir = TempDir::new().unwrap();
-        let path = dir.path().join("clear.json");
-        let path_clone = path.clone();
-        let mut cache = Cache::new(path, 60).unwrap();
-        cache.set("x", serde_json::json!(1)).unwrap();
-        assert_eq!(cache.len(), 1);
-        cache.clear().unwrap();
-        assert!(cache.is_empty());
-        assert!(!path_clone.exists());
-    }
+        #[test]
+        fn cache_clear() {
+            let dir = TempDir::new().unwrap();
+            let path = dir.path().join("clear.json");
+            let path_clone = path.clone();
+            let mut cache = Cache::new(path, 60).unwrap();
+            cache.set("x", serde_json::json!(1)).unwrap();
+            assert_eq!(cache.len(), 1);
+            cache.clear().unwrap();
+            assert!(cache.is_empty());
+            assert!(!path_clone.exists());
+        }
     }
 }

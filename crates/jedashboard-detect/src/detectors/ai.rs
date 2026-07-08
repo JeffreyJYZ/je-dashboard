@@ -5,7 +5,9 @@ use serde_json::json;
 pub struct AiDetector;
 
 impl Default for AiDetector {
-    fn default() -> Self { Self }
+    fn default() -> Self {
+        Self
+    }
 }
 
 #[async_trait::async_trait]
@@ -24,47 +26,69 @@ impl Detector for AiDetector {
         let mut detections = Vec::new();
 
         detections.push(check_ai_service(
-            "openai", "OpenAI", "OPENAI_API_KEY",
+            "openai",
+            "OpenAI",
+            "OPENAI_API_KEY",
             &["openai"],
         ));
         detections.push(check_ai_service(
-            "anthropic", "Anthropic", "ANTHROPIC_API_KEY",
+            "anthropic",
+            "Anthropic",
+            "ANTHROPIC_API_KEY",
             &["anthropic"],
         ));
         detections.push(check_ai_service(
-            "google_ai", "Google AI", "GOOGLE_API_KEY",
+            "google_ai",
+            "Google AI",
+            "GOOGLE_API_KEY",
             &["google-ai-studio"],
         ));
         detections.push(check_ai_service(
-            "cohere", "Cohere", "COHERE_API_KEY",
+            "cohere",
+            "Cohere",
+            "COHERE_API_KEY",
             &["cohere"],
         ));
         detections.push(check_ai_service(
-            "huggingface", "HuggingFace", "HF_TOKEN",
+            "huggingface",
+            "HuggingFace",
+            "HF_TOKEN",
             &["huggingface-cli"],
         ));
         detections.push(check_ai_service(
-            "ollama", "Ollama", "OLLAMA_HOST",
+            "ollama",
+            "Ollama",
+            "OLLAMA_HOST",
             &["ollama"],
         ));
         detections.push(check_ai_service(
-            "mistral", "Mistral", "MISTRAL_API_KEY",
+            "mistral",
+            "Mistral",
+            "MISTRAL_API_KEY",
             &["mistral"],
         ));
         detections.push(check_ai_service(
-            "github_models", "GitHub Models", "GITHUB_TOKEN",
+            "github_models",
+            "GitHub Models",
+            "GITHUB_TOKEN",
             &[],
         ));
         detections.push(check_ai_service(
-            "opencode", "OpenCode AI", "OPENCODE_API_KEY",
+            "opencode",
+            "OpenCode AI",
+            "OPENCODE_API_KEY",
             &["opencode"],
         ));
         detections.push(check_ai_service(
-            "codex", "Codex", "CODEX_API_KEY",
+            "codex",
+            "Codex",
+            "CODEX_API_KEY",
             &["codex"],
         ));
         detections.push(check_ai_service(
-            "openrouter", "OpenRouter", "OPENROUTER_API_KEY",
+            "openrouter",
+            "OpenRouter",
+            "OPENROUTER_API_KEY",
             &[],
         ));
 

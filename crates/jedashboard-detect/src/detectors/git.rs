@@ -5,7 +5,9 @@ use serde_json::json;
 pub struct GitDetector;
 
 impl Default for GitDetector {
-    fn default() -> Self { Self }
+    fn default() -> Self {
+        Self
+    }
 }
 
 #[async_trait::async_trait]
@@ -67,9 +69,13 @@ fn detect_branch() -> Detection {
 
 fn detect_ahead_behind() -> Detection {
     let ahead = run_command(&["git", "rev-list", "--count", "@{u}..HEAD"])
-        .ok().and_then(|s| s.parse::<u32>().ok()).unwrap_or(0);
+        .ok()
+        .and_then(|s| s.parse::<u32>().ok())
+        .unwrap_or(0);
     let behind = run_command(&["git", "rev-list", "--count", "HEAD..@{u}"])
-        .ok().and_then(|s| s.parse::<u32>().ok()).unwrap_or(0);
+        .ok()
+        .and_then(|s| s.parse::<u32>().ok())
+        .unwrap_or(0);
     Detection {
         key: "ahead_behind".into(),
         value: json!({"ahead": ahead, "behind": behind}),
@@ -79,16 +85,23 @@ fn detect_ahead_behind() -> Detection {
 }
 
 fn detect_status() -> Detection {
-    let output = run_command(&["git", "status", "--porcelain", "--branch"])
-        .unwrap_or_default();
+    let output = run_command(&["git", "status", "--porcelain", "--branch"]).unwrap_or_default();
     let staged: Vec<_> = output.lines().filter(|l| l.starts_with("##")).collect();
-    let modified = output.lines().filter(|l| !l.starts_with("##") && !l.starts_with("??")).count();
+    let modified = output
+        .lines()
+        .filter(|l| !l.starts_with("##") && !l.starts_with("??"))
+        .count();
     let untracked = output.lines().filter(|l| l.starts_with("??")).count();
 
     Detection {
         key: "status".into(),
         value: json!({"staged": staged.len(), "modified": modified, "untracked": untracked}),
-        display: format!("{} staged, {} modified, {} untracked", staged.len(), modified, untracked),
+        display: format!(
+            "{} staged, {} modified, {} untracked",
+            staged.len(),
+            modified,
+            untracked
+        ),
         icon: None,
     }
 }
@@ -128,8 +141,7 @@ fn detect_remote() -> Detection {
 }
 
 fn detect_repo_size(root: &std::path::Path) -> Detection {
-    let output = run_command(&["git", "count-objects", "-vH"])
-        .unwrap_or_default();
+    let output = run_command(&["git", "count-objects", "-vH"]).unwrap_or_default();
     let size_str = output
         .lines()
         .find(|l| l.starts_with("size-pack"))

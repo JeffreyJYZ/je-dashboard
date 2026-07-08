@@ -51,10 +51,11 @@ pub fn render_styled(
 
     // Title bar
     let title = " JEDashboard v2 ";
-    let title_padded = format!("{title}{}", h.to_string().repeat(inner.saturating_sub(title.len())));
-    let title_filled = format!("{tl}{}{tr}",
-        colorize(&title_padded, title_color),
+    let title_padded = format!(
+        "{title}{}",
+        h.to_string().repeat(inner.saturating_sub(title.len()))
     );
+    let title_filled = format!("{tl}{}{tr}", colorize(&title_padded, title_color),);
     out.push_str(&title_filled);
     out.push('\n');
 
@@ -67,7 +68,8 @@ pub fn render_styled(
         let icon = crate::icon_glyph(&section.icon, nerd_font);
         let header = format!(" {icon} {} ", section.title);
         let remaining = inner.saturating_sub(visible_length(&header) + 2);
-        let header_line = format!("{v} {}{} {v}",
+        let header_line = format!(
+            "{v} {}{} {v}",
             colorize(&header, title_color),
             colorize(&format!("{0:─>1$}", "", remaining), dimmed)
         );
@@ -109,7 +111,10 @@ pub fn styled_kv(icon: &str, key: &str, value: &str, theme: &ThemeMap, nerd_font
 
 /// Render a section title line: ── Title ──
 pub fn styled_section_title(title: &str, theme: &ThemeMap) -> String {
-    let colored = colorize(&format!("── {title} ──"), theme_color(theme, "section_title"));
+    let colored = colorize(
+        &format!("── {title} ──"),
+        theme_color(theme, "section_title"),
+    );
     colored
 }
 

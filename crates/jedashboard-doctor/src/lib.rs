@@ -88,9 +88,8 @@ fn is_nerd_font_present() -> bool {
 }
 
 fn check_terminal() -> HealthCheck {
-    let term_program = std::env::var("TERM_PROGRAM").unwrap_or_else(|_| {
-        std::env::var("TERM").unwrap_or_else(|_| "unknown".into())
-    });
+    let term_program = std::env::var("TERM_PROGRAM")
+        .unwrap_or_else(|_| std::env::var("TERM").unwrap_or_else(|_| "unknown".into()));
 
     HealthCheck {
         name: "Terminal".into(),
@@ -135,7 +134,9 @@ fn check_cache_dir() -> HealthCheck {
             name: "Cache Directory".into(),
             status: HealthStatus::Fail,
             message: format!("Cannot write to cache dir: {e}"),
-            recommendation: Some("Check permissions on ~/.cache/jedashboard or %LOCALAPPDATA%\\JEDashboard".into()),
+            recommendation: Some(
+                "Check permissions on ~/.cache/jedashboard or %LOCALAPPDATA%\\JEDashboard".into(),
+            ),
         },
     }
 }
@@ -149,7 +150,10 @@ fn check_config(config: &Config) -> HealthCheck {
         } else {
             HealthStatus::Warn
         },
-        message: format!("Theme: {}, Mode: {}, Icons: {}", config.theme, config.mode, config.icons),
+        message: format!(
+            "Theme: {}, Mode: {}, Icons: {}",
+            config.theme, config.mode, config.icons
+        ),
         recommendation: if theme_valid {
             None
         } else {

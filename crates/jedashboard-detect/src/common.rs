@@ -19,8 +19,7 @@ pub fn command_exists(name: &str) -> bool {
     let exists = which::which(name).is_ok();
     #[cfg(target_os = "windows")]
     let exists = exists || {
-        which::which(format!("{name}.cmd")).is_ok()
-            || which::which(format!("{name}.bat")).is_ok()
+        which::which(format!("{name}.cmd")).is_ok() || which::which(format!("{name}.bat")).is_ok()
     };
     {
         let mut cache = COMMAND_CACHE.lock().unwrap();
@@ -32,7 +31,10 @@ pub fn command_exists(name: &str) -> bool {
 /// Run a command and capture stdout, with timeout.
 pub fn run_command(args: &[&str]) -> Result<String, std::io::Error> {
     if args.is_empty() {
-        return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "empty args"));
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "empty args",
+        ));
     }
     let result = Command::new(args[0])
         .args(&args[1..])

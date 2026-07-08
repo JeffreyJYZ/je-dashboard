@@ -113,14 +113,23 @@ mod tests {
     struct TestPlugin;
 
     impl Plugin for TestPlugin {
-        fn id(&self) -> &str { "test" }
-        fn name(&self) -> &str { "Test" }
-        fn version(&self) -> &str { "1.0" }
+        fn id(&self) -> &str {
+            "test"
+        }
+        fn name(&self) -> &str {
+            "Test"
+        }
+        fn version(&self) -> &str {
+            "1.0"
+        }
         fn execute(&self, _ctx: &PluginContext) -> PluginResult {
             PluginResult {
                 section_name: "test".into(),
                 section_title: "Test Section".into(),
-                detections: vec![PluginDetection { key: "a".into(), display: "value".into() }],
+                detections: vec![PluginDetection {
+                    key: "a".into(),
+                    display: "value".into(),
+                }],
                 after_section: None,
                 error: None,
             }

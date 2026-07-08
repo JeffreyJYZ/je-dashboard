@@ -55,18 +55,30 @@ pub struct Config {
     pub export_path: Option<PathBuf>,
 }
 
-fn default_theme() -> String { "ocean".into() }
-fn default_mode() -> String { "full".into() }
-const fn default_true() -> bool { true }
-const fn default_compact_threshold() -> u16 { 60 }
-const fn default_full_threshold() -> u16 { 100 }
+fn default_theme() -> String {
+    "ocean".into()
+}
+fn default_mode() -> String {
+    "full".into()
+}
+const fn default_true() -> bool {
+    true
+}
+const fn default_compact_threshold() -> u16 {
+    60
+}
+const fn default_full_threshold() -> u16 {
+    100
+}
 fn default_sections() -> HashMap<String, bool> {
     Defaults::sections()
 }
 fn default_section_order() -> Vec<String> {
     Defaults::section_order()
 }
-const fn default_cache_ttl_seconds() -> u64 { 300 }
+const fn default_cache_ttl_seconds() -> u64 {
+    300
+}
 
 impl Default for Config {
     fn default() -> Self {
@@ -79,11 +91,11 @@ impl Config {
     /// Merges defaults with user overrides.
     pub fn load() -> Result<Self, ConfigError> {
         let base = Defaults::config();
-        let mut base_value = serde_json::to_value(&base)
-            .map_err(|e| ConfigError::Validation(e.to_string()))?;
+        let mut base_value =
+            serde_json::to_value(&base).map_err(|e| ConfigError::Validation(e.to_string()))?;
         if let Some(user) = Self::load_user()? {
-            let overlay_value = serde_json::to_value(&user)
-                .map_err(|e| ConfigError::Validation(e.to_string()))?;
+            let overlay_value =
+                serde_json::to_value(&user).map_err(|e| ConfigError::Validation(e.to_string()))?;
             deep_merge(&mut base_value, &overlay_value);
         }
         let result: Self = serde_json::from_value(base_value)
@@ -108,7 +120,8 @@ impl Config {
     /// Candidate config paths in priority order.
     pub fn candidate_paths() -> Vec<PathBuf> {
         let mut paths = Vec::new();
-        if let Some(proj_dirs) = directories::ProjectDirs::from("com", "jedashboard", "JEDashboard") {
+        if let Some(proj_dirs) = directories::ProjectDirs::from("com", "jedashboard", "JEDashboard")
+        {
             paths.push(proj_dirs.config_dir().join("config.toml"));
             paths.push(proj_dirs.config_dir().join("config.json"));
         }
@@ -122,8 +135,8 @@ impl Config {
 
     fn load_from_path<P: AsRef<std::path::Path>>(path: P) -> Result<Self, ConfigError> {
         let path = path.as_ref();
-        let contents = std::fs::read_to_string(path)
-            .map_err(|e| ConfigError::Read(path.to_path_buf(), e))?;
+        let contents =
+            std::fs::read_to_string(path).map_err(|e| ConfigError::Read(path.to_path_buf(), e))?;
         Self::parse(&contents, path)
     }
 
@@ -134,8 +147,10 @@ impl Config {
     fn parse(contents: &str, path: &std::path::Path) -> Result<Self, ConfigError> {
         let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("json");
         match ext {
-            "toml" => toml::from_str(contents).map_err(|e| ConfigError::Parse(path.to_path_buf(), e.to_string())),
-            "json" => serde_json::from_str(contents).map_err(|e| ConfigError::Parse(path.to_path_buf(), e.to_string())),
+            "toml" => toml::from_str(contents)
+                .map_err(|e| ConfigError::Parse(path.to_path_buf(), e.to_string())),
+            "json" => serde_json::from_str(contents)
+                .map_err(|e| ConfigError::Parse(path.to_path_buf(), e.to_string())),
             _ => Err(ConfigError::UnsupportedFormat(path.to_path_buf())),
         }
     }
@@ -143,7 +158,10 @@ impl Config {
     fn validate(&self) -> Result<(), ConfigError> {
         let valid_modes = ["full", "compact", "json", "plain", "boxed"];
         if !valid_modes.contains(&self.mode.as_str()) {
-            return Err(ConfigError::Validation(format!("invalid mode: {}", self.mode)));
+            return Err(ConfigError::Validation(format!(
+                "invalid mode: {}",
+                self.mode
+            )));
         }
         Ok(())
     }

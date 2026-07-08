@@ -6,8 +6,13 @@ pub type ThemeMap = HashMap<&'static str, Color>;
 pub type ThemeRegistry = HashMap<&'static str, ThemeMap>;
 
 pub const THEME_NAMES: &[&str] = &[
-    "ocean", "arctic", "vercel", "catppuccin",
-    "tokyonight", "nord", "dracula",
+    "ocean",
+    "arctic",
+    "vercel",
+    "catppuccin",
+    "tokyonight",
+    "nord",
+    "dracula",
 ];
 
 pub fn load_theme(name: &str) -> ThemeMap {

@@ -5,7 +5,9 @@ use serde_json::json;
 pub struct SystemDetector;
 
 impl Default for SystemDetector {
-    fn default() -> Self { Self }
+    fn default() -> Self {
+        Self
+    }
 }
 
 #[async_trait::async_trait]
@@ -49,15 +51,28 @@ impl Detector for SystemDetector {
 }
 
 fn mk(key: &str, display: String, icon: &str) -> Detection {
-    Detection { key: key.into(), value: json!(&display), display, icon: Some(icon.into()) }
+    Detection {
+        key: key.into(),
+        value: json!(&display),
+        display,
+        icon: Some(icon.into()),
+    }
 }
 
 fn detect_os() -> Detection {
-    mk("os", format!("{} {}", std::env::consts::OS, std::env::consts::ARCH), "windows")
+    mk(
+        "os",
+        format!("{} {}", std::env::consts::OS, std::env::consts::ARCH),
+        "windows",
+    )
 }
 
 fn detect_kernel() -> Detection {
-    mk("kernel", sysinfo::System::kernel_version().unwrap_or_else(|| "unknown".into()), "gear")
+    mk(
+        "kernel",
+        sysinfo::System::kernel_version().unwrap_or_else(|| "unknown".into()),
+        "gear",
+    )
 }
 
 fn detect_username() -> Detection {
@@ -74,7 +89,9 @@ fn detect_uptime() -> Detection {
 
 fn detect_cpu(sys: &sysinfo::System) -> Detection {
     let cpu = sys.cpus().first();
-    let brand = cpu.map(|c| c.brand().to_string()).unwrap_or_else(|| "Unknown".into());
+    let brand = cpu
+        .map(|c| c.brand().to_string())
+        .unwrap_or_else(|| "Unknown".into());
     let count = sys.cpus().len();
     mk("cpu", format!("{brand} ({count} cores)"), "cpu")
 }
@@ -82,15 +99,33 @@ fn detect_cpu(sys: &sysinfo::System) -> Detection {
 fn detect_memory(sys: &sysinfo::System) -> Detection {
     let total = sys.total_memory();
     let used = sys.used_memory();
-    let pct = if total > 0 { (used as f64 / total as f64) * 100.0 } else { 0.0 };
-    mk("memory", format!("{} / {} ({:.0}%)", format_size(used), format_size(total), pct), "memory")
+    let pct = if total > 0 {
+        (used as f64 / total as f64) * 100.0
+    } else {
+        0.0
+    };
+    mk(
+        "memory",
+        format!(
+            "{} / {} ({:.0}%)",
+            format_size(used),
+            format_size(total),
+            pct
+        ),
+        "memory",
+    )
 }
 
 fn detect_disks() -> Detection {
     let mut disk_info = Vec::new();
     let sys = sysinfo::Disks::new_with_refreshed_list();
     for disk in sys.list() {
-        disk_info.push(format!("{} {} {} free", disk.mount_point().to_string_lossy(), format_size(disk.total_space()), format_size(disk.available_space())));
+        disk_info.push(format!(
+            "{} {} {} free",
+            disk.mount_point().to_string_lossy(),
+            format_size(disk.total_space()),
+            format_size(disk.available_space())
+        ));
     }
     mk("disks", disk_info.join(" | "), "disk")
 }
@@ -100,9 +135,15 @@ fn detect_shell() -> Detection {
 }
 
 fn detect_shell_inner() -> String {
-    if let Ok(parent) = std::env::var("SHELL") { return parent; }
+    if let Ok(parent) = std::env::var("SHELL") {
+        return parent;
+    }
     #[cfg(target_os = "windows")]
-    { if let Ok(parent) = std::env::var("COMSPEC") { return parent; } }
+    {
+        if let Ok(parent) = std::env::var("COMSPEC") {
+            return parent;
+        }
+    }
     "unknown".into()
 }
 
@@ -111,9 +152,15 @@ fn detect_terminal() -> Detection {
 }
 
 fn detect_terminal_inner() -> String {
-    if let Ok(term) = std::env::var("TERM_PROGRAM") { return term; }
-    if std::env::var("WT_SESSION").is_ok() { return "Windows Terminal".into(); }
-    if let Ok(term) = std::env::var("TERM") { return term; }
+    if let Ok(term) = std::env::var("TERM_PROGRAM") {
+        return term;
+    }
+    if std::env::var("WT_SESSION").is_ok() {
+        return "Windows Terminal".into();
+    }
+    if let Ok(term) = std::env::var("TERM") {
+        return term;
+    }
     "unknown".into()
 }
 
@@ -125,7 +172,11 @@ fn format_uptime(seconds: u64) -> String {
     let days = seconds / 86400;
     let hours = (seconds % 86400) / 3600;
     let mins = (seconds % 3600) / 60;
-    if days > 0 { format!("{days}d {hours}h {mins}m") }
-    else if hours > 0 { format!("{hours}h {mins}m") }
-    else { format!("{mins}m") }
+    if days > 0 {
+        format!("{days}d {hours}h {mins}m")
+    } else if hours > 0 {
+        format!("{hours}h {mins}m")
+    } else {
+        format!("{mins}m")
+    }
 }

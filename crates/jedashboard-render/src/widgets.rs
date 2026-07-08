@@ -20,31 +20,32 @@ pub fn render_dashboard(frame: &mut Frame, lines: &[String], theme: &ThemeMap) {
     let header = Span::styled(
         " JEDashboard v2.0 ",
         Style::default()
-            .fg(*theme.get("section_title").unwrap_or(&ratatui::style::Color::White))
+            .fg(*theme
+                .get("section_title")
+                .unwrap_or(&ratatui::style::Color::White))
             .bold(),
     );
     frame.render_widget(Paragraph::new(header), chunks[0]);
 
     let body = build_body(lines, theme);
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .border_style(Style::default().fg(
-            *theme.get("border").unwrap_or(&ratatui::style::Color::DarkGray),
-        ));
+    let block = Block::default().borders(Borders::ALL).border_style(
+        Style::default().fg(*theme
+            .get("border")
+            .unwrap_or(&ratatui::style::Color::DarkGray)),
+    );
     frame.render_widget(body.block(block), chunks[1]);
 }
 
 /// Render a card — a bordered box with a title and content.
-pub fn render_card<'a>(
-    title: &'a str,
-    content: Vec<Line<'a>>,
-    theme: &ThemeMap,
-) -> Paragraph<'a> {
+pub fn render_card<'a>(title: &'a str, content: Vec<Line<'a>>, theme: &ThemeMap) -> Paragraph<'a> {
     let title_style = Style::default()
-        .fg(*theme.get("section_title").unwrap_or(&ratatui::style::Color::Cyan))
+        .fg(*theme
+            .get("section_title")
+            .unwrap_or(&ratatui::style::Color::Cyan))
         .bold();
-    let border_style = Style::default()
-        .fg(*theme.get("section_border").unwrap_or(&ratatui::style::Color::DarkGray));
+    let border_style = Style::default().fg(*theme
+        .get("section_border")
+        .unwrap_or(&ratatui::style::Color::DarkGray));
 
     Paragraph::new(content)
         .block(
@@ -92,12 +93,15 @@ pub fn render_table<'a>(
     theme: &ThemeMap,
 ) -> Paragraph<'a> {
     let header_style = Style::default()
-        .fg(*theme.get("section_title").unwrap_or(&ratatui::style::Color::Cyan))
+        .fg(*theme
+            .get("section_title")
+            .unwrap_or(&ratatui::style::Color::Cyan))
         .bold();
-    let border_style = Style::default()
-        .fg(*theme.get("section_border").unwrap_or(&ratatui::style::Color::DarkGray));
-    let cell_style = Style::default()
-        .fg(*theme.get("value").unwrap_or(&ratatui::style::Color::White));
+    let border_style = Style::default().fg(*theme
+        .get("section_border")
+        .unwrap_or(&ratatui::style::Color::DarkGray));
+    let cell_style =
+        Style::default().fg(*theme.get("value").unwrap_or(&ratatui::style::Color::White));
 
     let mut lines: Vec<Line> = Vec::new();
 
@@ -118,18 +122,20 @@ pub fn render_table<'a>(
         lines.push(Line::from(row_spans));
     }
 
-    Paragraph::new(lines)
-        .block(
-            Block::default()
-                .borders(Borders::ALL)
-                .border_style(border_style),
-        )
+    Paragraph::new(lines).block(
+        Block::default()
+            .borders(Borders::ALL)
+            .border_style(border_style),
+    )
 }
 
 /// Render the compact mode output — single lines with no box.
 pub fn render_compact<'a>(lines: &'a [String], theme: &'a ThemeMap) -> Vec<Line<'a>> {
     let fg = *theme.get("value").unwrap_or(&ratatui::style::Color::White);
-    lines.iter().map(|l| Line::from(Span::styled(l.as_str(), Style::default().fg(fg)))).collect()
+    lines
+        .iter()
+        .map(|l| Line::from(Span::styled(l.as_str(), Style::default().fg(fg))))
+        .collect()
 }
 
 fn build_body<'a>(lines: &'a [String], theme: &ThemeMap) -> Paragraph<'a> {

@@ -46,9 +46,19 @@ impl Defaults {
 
     pub fn section_order() -> Vec<String> {
         vec![
-            "identity", "system", "git", "languages", "frameworks",
-            "frontend", "project", "databases", "cloud", "editors",
-            "github", "ai", "vercel",
+            "identity",
+            "system",
+            "git",
+            "languages",
+            "frameworks",
+            "frontend",
+            "project",
+            "databases",
+            "cloud",
+            "editors",
+            "github",
+            "ai",
+            "vercel",
         ]
         .into_iter()
         .map(String::from)

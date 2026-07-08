@@ -1,14 +1,14 @@
-mod themes;
-mod icons;
-mod widgets;
-mod layout;
 pub mod ansi;
+mod icons;
+mod layout;
 pub mod section;
+mod themes;
+mod widgets;
 
-pub use themes::*;
 pub use icons::*;
-pub use widgets::*;
 pub use layout::*;
+pub use themes::*;
+pub use widgets::*;
 
 use ratatui::style::Color;
 

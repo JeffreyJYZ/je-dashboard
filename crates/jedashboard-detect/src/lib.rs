@@ -1,6 +1,6 @@
-mod traits;
 mod common;
 pub mod detectors;
+mod traits;
 
-pub use traits::*;
 pub use common::*;
+pub use traits::*;

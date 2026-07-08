@@ -5,7 +5,9 @@ use serde_json::json;
 pub struct LanguagesDetector;
 
 impl Default for LanguagesDetector {
-    fn default() -> Self { Self }
+    fn default() -> Self {
+        Self
+    }
 }
 
 #[async_trait::async_trait]
@@ -156,8 +158,18 @@ fn detect_perl() -> Detection {
 fn make_tool_detection(key: &str, name: &str, args: &[&str], pattern: &str) -> Detection {
     let icon = key;
     if !command_exists(name) {
-        return Detection { key: key.into(), value: json!(null), display: String::new(), icon: Some(icon.into()) };
+        return Detection {
+            key: key.into(),
+            value: json!(null),
+            display: String::new(),
+            icon: Some(icon.into()),
+        };
     }
     let version = get_tool_version(name, args, pattern).unwrap_or_else(|| "?".into());
-    Detection { key: key.into(), value: json!(&version), display: format!("{name} {version}"), icon: Some(icon.into()) }
+    Detection {
+        key: key.into(),
+        value: json!(&version),
+        display: format!("{name} {version}"),
+        icon: Some(icon.into()),
+    }
 }

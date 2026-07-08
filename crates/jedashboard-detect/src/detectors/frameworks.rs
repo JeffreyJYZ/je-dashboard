@@ -6,7 +6,9 @@ use std::path::Path;
 pub struct FrameworksDetector;
 
 impl Default for FrameworksDetector {
-    fn default() -> Self { Self }
+    fn default() -> Self {
+        Self
+    }
 }
 
 #[async_trait::async_trait]
@@ -44,17 +46,29 @@ impl Detector for FrameworksDetector {
 }
 
 fn detect_project_type(cwd: &Path) -> Detection {
-    let kind = if cwd.join("package.json").exists() { "Node.js" }
-    else if cwd.join("Cargo.toml").exists() { "Rust" }
-    else if cwd.join("go.mod").exists() { "Go" }
-    else if cwd.join("pyproject.toml").exists() || cwd.join("setup.py").exists() { "Python" }
-    else if cwd.join("pom.xml").exists() { "Java/Maven" }
-    else if cwd.join("build.gradle").exists() || cwd.join("build.gradle.kts").exists() { "Java/Gradle" }
-    else if cwd.join("CMakeLists.txt").exists() { "C/C++" }
-    else if cwd.join(".csproj").exists() || find_csproj(cwd).is_some() { ".NET" }
-    else if cwd.join("mix.exs").exists() { "Elixir" }
-    else if cwd.join("composer.json").exists() { "PHP" }
-    else { "Unknown" };
+    let kind = if cwd.join("package.json").exists() {
+        "Node.js"
+    } else if cwd.join("Cargo.toml").exists() {
+        "Rust"
+    } else if cwd.join("go.mod").exists() {
+        "Go"
+    } else if cwd.join("pyproject.toml").exists() || cwd.join("setup.py").exists() {
+        "Python"
+    } else if cwd.join("pom.xml").exists() {
+        "Java/Maven"
+    } else if cwd.join("build.gradle").exists() || cwd.join("build.gradle.kts").exists() {
+        "Java/Gradle"
+    } else if cwd.join("CMakeLists.txt").exists() {
+        "C/C++"
+    } else if cwd.join(".csproj").exists() || find_csproj(cwd).is_some() {
+        ".NET"
+    } else if cwd.join("mix.exs").exists() {
+        "Elixir"
+    } else if cwd.join("composer.json").exists() {
+        "PHP"
+    } else {
+        "Unknown"
+    };
 
     Detection {
         key: "project_type".into(),
@@ -80,12 +94,14 @@ fn detect_package_json_frameworks(label: &str, dir: &Path) -> Detection {
     let pkg = read_package_json(dir);
     let pkg = match pkg {
         Some(p) => p,
-        None => return Detection {
-            key: "node_frameworks".into(),
-            value: json!(null),
-            display: String::new(),
-            icon: None,
-        },
+        None => {
+            return Detection {
+                key: "node_frameworks".into(),
+                value: json!(null),
+                display: String::new(),
+                icon: None,
+            }
+        }
     };
 
     let deps = pkg.get("dependencies").and_then(|d| d.as_object());
@@ -143,19 +159,22 @@ fn detect_cargo_project(dir: &Path) -> Detection {
         None => return empty_detection("cargo_project"),
     };
 
-    let name = contents.lines()
+    let name = contents
+        .lines()
         .find(|l| l.trim().starts_with("name"))
         .and_then(|l| l.split('=').nth(1))
         .map(|s| s.trim().trim_matches('"').to_string())
         .unwrap_or_default();
 
-    let edition = contents.lines()
+    let edition = contents
+        .lines()
         .find(|l| l.trim().starts_with("edition"))
         .and_then(|l| l.split('=').nth(1))
         .map(|s| s.trim().trim_matches('"').to_string())
         .unwrap_or_default();
 
-    let dep_count = contents.lines()
+    let dep_count = contents
+        .lines()
         .filter(|l| l.contains("=") && l.contains("\""))
         .count()
         .saturating_sub(5);
@@ -179,13 +198,15 @@ fn detect_go_project(dir: &Path) -> Detection {
         None => return empty_detection("go_project"),
     };
 
-    let module = contents.lines()
+    let module = contents
+        .lines()
         .find(|l| l.starts_with("module"))
         .and_then(|l| l.split_whitespace().nth(1))
         .unwrap_or("")
         .to_string();
 
-    let go_version = contents.lines()
+    let go_version = contents
+        .lines()
         .find(|l| l.starts_with("go "))
         .and_then(|l| l.split_whitespace().nth(1))
         .unwrap_or("")
@@ -210,13 +231,15 @@ fn detect_python_project(dir: &Path) -> Detection {
         None => return empty_detection("python_project"),
     };
 
-    let name = contents.lines()
+    let name = contents
+        .lines()
         .find(|l| l.trim().starts_with("name"))
         .and_then(|l| l.split('=').nth(1))
         .map(|s| s.trim().trim_matches('"').to_string())
         .unwrap_or_default();
 
-    let py_version = contents.lines()
+    let py_version = contents
+        .lines()
         .find(|l| l.contains("requires-python"))
         .and_then(|l| l.split('=').nth(1))
         .map(|s| s.trim().trim_matches('"').to_string())
@@ -237,7 +260,8 @@ fn detect_python_project(dir: &Path) -> Detection {
 fn detect_dotnet_project(dir: &Path) -> Detection {
     if let Some(csproj) = find_csproj(dir) {
         let contents = try_read_file(&csproj).unwrap_or_default();
-        let target = contents.lines()
+        let target = contents
+            .lines()
             .find(|l| l.contains("TargetFramework"))
             .and_then(|l| l.split('>').nth(1))
             .and_then(|l| l.split('<').next())

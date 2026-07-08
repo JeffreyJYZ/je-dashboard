@@ -1,19 +1,19 @@
-mod system;
+mod ai;
+mod databases;
+mod frameworks;
 mod git;
 mod github;
 mod languages;
-mod frameworks;
-mod databases;
-mod ai;
+mod system;
 mod vercel;
 
-pub use system::SystemDetector;
+pub use ai::AiDetector;
+pub use databases::DatabasesDetector;
+pub use frameworks::FrameworksDetector;
 pub use git::GitDetector;
 pub use github::GitHubDetector;
 pub use languages::LanguagesDetector;
-pub use frameworks::FrameworksDetector;
-pub use databases::DatabasesDetector;
-pub use ai::AiDetector;
+pub use system::SystemDetector;
 pub use vercel::VercelDetector;
 
 use crate::{Detector, Scheduler, SchedulerConfig};
